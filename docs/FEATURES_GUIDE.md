@@ -282,4 +282,4 @@ Key subsystem tags emitted across the backend include:
 
 ---
 
-© 2026 Saurabh Sinha ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.

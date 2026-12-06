@@ -331,4 +331,4 @@ If you run `./DCN-AI-Assistant-Pro-linux-amd64 -no-browser -port 3000` inside a 
 
 ---
 
-© 2026 Saurabh Sinha ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.

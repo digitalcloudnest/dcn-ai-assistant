@@ -84,4 +84,4 @@ flowchart TD
 
 ---
 
-© 2026 Saurabh Sinha ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.

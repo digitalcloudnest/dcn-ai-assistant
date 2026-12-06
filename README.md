@@ -103,4 +103,4 @@ Please prefix email subject lines with **`[AI Chat]`** so your message is routed
 
 ---
 
-© 2026 Saurabh Sinha ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.

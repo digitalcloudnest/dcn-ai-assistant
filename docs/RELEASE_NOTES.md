@@ -133,4 +133,4 @@ Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reas
 
 ---
 
-© 2026 Saurabh Sinha ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.

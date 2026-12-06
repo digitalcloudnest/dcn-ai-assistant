@@ -9,10 +9,11 @@ Get **DCN AI Assistant** (Community or Pro Edition) running on Windows, Ubuntu/L
 No external compiler, Node.js, or Python installation is required on your machine to launch DCN AI Assistant.
 
 ### Windows
-- **Double-click** `DCN-AI-Assistant.exe` (Community) or `DCN-AI-Assistant-Pro.exe` (Pro), or run from PowerShell:
+- **Double-click** `DCN-AI-Assistant-windows-amd64.exe` (Community) or `DCN-AI-Assistant-Pro-windows-amd64.exe` (Pro), or run from PowerShell:
   ```powershell
-  .\DCN-AI-Assistant.exe
+  .\DCN-AI-Assistant-windows-amd64.exe
   ```
+- **First-Launch SmartScreen Notice**: When running a freshly downloaded release for the first time, Windows may show *"Windows protected your PC / Unknown publisher"*. After verifying the file hash against `SHA256SUMS.txt`, click **`More info` → `Run anyway`** (or run `Unblock-File .\DCN-AI-Assistant-windows-amd64.exe` in PowerShell / check **Unblock** in File Properties).
 - Compiled as a native Windows GUI binary (`-H=windowsgui`) — launches directly in a **maximized desktop window** (`--start-maximized`) with **zero background CMD window**.
 
 ### Ubuntu / Linux (Desktop or Headless Server)
@@ -20,6 +21,7 @@ No external compiler, Node.js, or Python installation is required on your machin
 chmod +x DCN-AI-Assistant-linux-amd64          # or DCN-AI-Assistant-Pro-linux-amd64
 ./DCN-AI-Assistant-linux-amd64
 ```
+- **First-Launch Permission Note**: Downloaded Linux binaries do not have execute permission (`+x`) by default. Always run `chmod +x` first (if double-clicking in Ubuntu Files opens a text/unknown dialog, launch via Terminal with `./DCN-AI-Assistant-linux-amd64`).
 - **Ubuntu Desktop**: Automatically opens Chrome, Chromium, or Microsoft Edge in App Mode (or falls back to `xdg-open`).
 - **Headless Ubuntu Server (via SSH Tunnel)**:
   ```bash
@@ -33,6 +35,7 @@ chmod +x DCN-AI-Assistant-macos-arm64          # or DCN-AI-Assistant-macos-amd64
 xattr -d com.apple.quarantine DCN-AI-Assistant-macos-arm64 2>/dev/null || true
 ./DCN-AI-Assistant-macos-arm64
 ```
+- **First-Launch Gatekeeper Note**: If macOS blocks launching from Finder with *"Apple cannot check it for malicious software"*, run the `xattr -d com.apple.quarantine ...` command above in Terminal, **or** open **System Settings → Privacy & Security → Open Anyway**.
 
 ### Automatic Lifecycle & Command-Line Flags
 - **Single-Instance Reuse**: If DCN AI Assistant is already running on `127.0.0.1:3000`, launching the executable a second time reuses the running local engine and opens a new window immediately.
@@ -122,4 +125,4 @@ Every `releases/<YYYY-MM-DD>/{community,pro}/` folder includes `SHA256SUMS.txt`:
 
 ---
 
-© 2026 Saurabh Sinha ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
