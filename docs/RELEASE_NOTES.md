@@ -2,13 +2,28 @@
 
 ---
 
-## Release `2026-12-05` — Sealed `AES-256-GCM` Chat History, Live Log `Sync()` & Virtual-Env Context Guardrails
+## Release `2026-12-06` — Pro/Trial License Persistence Fix, OS First-Launch Guides & Role Support Channels
+
+### 🌟 Highlights
+Fixes a critical Settings persistence bug where clicking **Save Settings** after activating a Pro or 15-Day Trial license key cleared the active license, adds OS first-launch SmartScreen/Gatekeeper verification instructions for Community & Pro binaries, and standardizes `[AI Chat]` role-based support and licensing channels.
+
+- **Pro & 15-Day Trial License Key Persistence on `Save Settings`**:
+  - Fixed a state overwrite issue where activating a Pro or 15-Day Free Trial Ed25519 key via **Activate** and then clicking **Save Settings** submitted a stale empty `licenseKey` field, resetting the UI back to Community mode.
+  - Added defense-in-depth protection in both `POST /api/settings` (preserving the stored `LicenseKey` whenever an incoming settings payload omits it; license removal remains exclusively handled by **Deactivate** / `DELETE /api/license`) and `SettingsModal.jsx`, verified by `TestSettingsSavePreservesActivatedLicenseKey`.
+- **OS First-Launch & `SHA256SUMS.txt` Verification Guides** (`QUICK_START.md`, `RELEASE_BODY.md`):
+  - Added step-by-step checksum verification and first-launch instructions for **Windows PowerShell** (`Get-FileHash`, SmartScreen `More info → Run anyway` / `Unblock-File`), **macOS Apple Silicon & Intel** (`shasum -a 256`, `chmod +x`, `xattr -d com.apple.quarantine` / **System Settings → Privacy & Security → Open Anyway**), and **Ubuntu / Linux** (`sha256sum`, `chmod +x`) covering both Community and Pro executables.
+- **Dedicated `[AI Chat]` Support, Licensing & Security Channels**:
+  - Standardized role-based contact addresses (`support@DigitalCloudNest.com`, `billing@DigitalCloudNest.com`, `queries@DigitalCloudNest.com`, `security@DigitalCloudNest.com`, and `contact@DigitalCloudNest.com`) with `[AI Chat]` subject prefixes and unified `© 2026 DigitalCloudNest (DigitalCloudNest.com). All rights reserved.` notices across all documentation.
+
+---
+
+## Release `2026-12-05` — Sealed `AES-256-GCM` Chat History (`.dcnchat`), Live Log `Sync()` & Virtual-Env Context Guardrails
 
 ### 🌟 Highlights
 Seals all workspace and standalone chat histories inside **`AES-256-GCM` encrypted `.dcnchat` containers** (with automatic in-place migration of legacy `.json` sessions), ensures Windows Explorer reflects live file sizes on open daily logs (`Sync()`), and excludes virtual-environment/cache folders (`.venv`, `venv`, `.pytest_cache`, `.terraform`, `target`) from folder-wide AI context selection.
 
-- **Default Mode Sealed Encrypted Chat History (`.dcn-chat-*.dcnchat`)** (`chat_history.go`, `files.go`, `ChatPanel.jsx`, `CodeGenModal.jsx`):
-  - Compresses and encrypts (`AES-256-GCM`, `DCNCHAT1:...`) every chat session so external text editors, browser extensions, and third-party AI tools cannot read or ingest raw `.dcn-chat-*` transcripts from disk.
+- **Default Mode Sealed Encrypted Chat History (`.dcn-chat-*.dcnchat`)**:
+  - Compresses (`zlib`) and encrypts (`AES-256-GCM`, `DCNCHAT1:...`) every chat session so external text editors, browser extensions, and third-party AI tools cannot read or ingest raw `.dcn-chat-*` transcripts from disk.
   - **Seamless In-Place Legacy Migration**: Automatically converts existing `.dcn-chat-*.json` sessions into sealed `.dcnchat` files when listed or opened and blocks direct `/api/files/read` and `/api/files/write` editor access on `.dcn-chat-*` files.
   - Added **`AES-256 Sealed`** UI badges in the Chat History drawer and Code Generator **`+ Chat History`** picker.
 - **Real-Time NTFS / OS Log Metadata Flushing**:
@@ -25,12 +40,12 @@ Seals all workspace and standalone chat histories inside **`AES-256-GCM` encrypt
 ### 🌟 Highlights
 Introduces **Pro Multi-File Workspace Project Execution** (with automatic `.venv` & dependency provisioning and live web-server streaming) and replaces flat `<select>` dropdowns across all six workspace views with **top-layer Explorer-style hierarchical folder & file tree pickers**.
 
-- **Multi-File Workspace Project Execution (`Execute Project [PRO]`)** (`playground_project.go`, `PlaygroundView.jsx`):
+- **Multi-File Workspace Project Execution (`Execute Project [PRO]`)**:
   - Added **`Scratchpad`** vs. **`Execute Project [PRO]`** mode toggle to execute multi-file entrypoints (`run.py`, `main.py`, `cmd/server/main.go`, `src/index.js`, `Main.java`, `Cargo.toml`, `main.tf`) inside the workspace directory with full package, relative module, SQLite DB, and static asset resolution.
   - **Automatic `.venv` & Dependency Provisioning (`Auto-install deps`)**: Automatically creates/reuses `.venv` and installs `requirements.txt` (Python), runs `go mod tidy` (Go), or runs `npm install` (Node.js / TypeScript) before launching.
-  - **Live SSE Console, Web Server Detection & Process-Tree Termination**: Streams `stdout`/`stderr` in real time (`/api/playground/run/stream`, up to 15m), auto-detects bound local URLs (e.g., Flask/FastAPI/Express/Go servers) with a clickable **`Open Live App`** button, and stops the entire process tree cleanly via Windows Job Objects / `taskkill /T /F` and Unix process groups.
+  - **Live SSE Console, Web Server Detection & Process-Tree Termination**: Streams `stdout`/`stderr` in real time (`/api/playground/run/stream`, up to 15m), auto-detects bound local URLs (e.g., Flask/FastAPI/Express/Go servers) with a clickable **`Open Live App`** button, and stops the entire process tree cleanly (`/api/playground/stop`) via Windows Job Objects / `taskkill /T /F` and Unix process groups.
 - **Explorer-Style Hierarchical Folder & File Tree Pickers Across All Views**:
-  - Built reusable top-layer Popover & checklist components (`WorkspaceFileTreePicker.jsx`, `WorkspaceFolderTreePicker.jsx`, `WorkspaceMultiFileTreeSelector.jsx`) using native `popover="auto"` + CSS Anchor Positioning (`@supports (position-area: block-end)`) so dropdowns never clip inside scrollbars:
+  - Built reusable top-layer Popover & checklist components using native `popover="auto"` + CSS Anchor Positioning (`@supports (position-area: block-end)`) so dropdowns never clip inside scrollbars:
     - **Code Editor**: `Open File (N)...` beside `New File` + `Select File from Workspace (N)...` beside `Create New File`.
     - **DCN Code Generator**: `Pick Folder...` / `Modify File...` beside `Target File Path`, `Spec / Context File` tree picker, and **`+ Multi-Context Files PRO`** tri-state folder/file checklist.
     - **DCN Docs Generator**: Hierarchical **`Pick Folder...`** beside `Save Target Path` (alongside the Explorer multi-file/folder selector).
@@ -40,15 +55,15 @@ Introduces **Pro Multi-File Workspace Project Execution** (with automatic `.venv
 
 ---
 
-## Release `2026-12-01` — Terraform, `<end of token>` Plan Tracker, Analytics `Model` Dimension & Multi-Level Logging
+## Release `2026-12-01` — Terraform (`HCL`), `<end of token>` Plan Tracker, Analytics `Model` Dimension & Multi-Level Logging
 
 - **15th Language — Terraform (`HCL` / `.tf`)**:
-  - Added **Terraform** across **Language Playground** (`terraform init -backend=false` + `terraform validate` + `terraform fmt`), **DCN Code Generator**, and **AI Assistant Chat** (`main.tf` inference and `#` thinking comments).
-- **Smart `<end of token>` & Internal Generation Plan**:
-  - Detects explicit end-of-sequence signals across OpenAI/Nebius/Ollama, Claude, and Gemini, suppressing `Continue Generating` when responses finish naturally.
+  - Added **Terraform (`HCL`)** across **Language Playground** (`terraform init -backend=false` + `terraform validate` + `terraform fmt`), **DCN Code Generator**, and **AI Assistant Chat** (`main.tf` inference and `#` thinking comments).
+- **Smart `<end of token>` (`eosReached`) & Internal Generation Plan**:
+  - Detects explicit end-of-sequence signals across OpenAI/Nebius/Ollama (`stop`), Claude (`end_turn`), and Gemini (`STOP`), suppressing `Continue Generating` when responses finish naturally.
   - Tracks planned vs. completed files (`Internal Generation Plan: X / Y planned files completed`), resumes pending files cleanly, and halts duplicate file generation loops automatically.
 - **Code Generator `+ Chat History` & Docs Generator Enhancements**:
-  - Attach saved `.dcn-chat-*.json` sessions (across root and subfolders) in **DCN Code Generator**.
+  - Attach saved `.dcn-chat-*.json` sessions (across root and subfolders) in **DCN Code Generator** (`/api/chat/history/all`).
   - Added **`Continue Generating`** across all 5 Docs Generator modes, Explorer-style hierarchical **Workspace Explorer** file/folder selection, and automatic normalization of stale training-cutoff copyright years (e.g., `© 2023` → `2026`).
 - **Consolidated `app.log` + Daily Per-Level Logs**:
   - Always writes consolidated operational events to `logs/app.log` alongside separate daily files `logs/dcn-<level>-YYYY-MM-DD.log` (`INFO`, `ERROR`, `FATAL` always captured; configurable verbosity from `TRACE` and `DEBUG` up to `FATAL` in **DCN Settings & API**), with automatic **30-day log purge**.
@@ -56,7 +71,7 @@ Introduces **Pro Multi-File Workspace Project Execution** (with automatic `.venv
   - Added **`Group by Model`** checkbox on the Token Consumption Trend bar chart, period-matched chart headings (**Daily / Weekly / Monthly Token Consumption Trend**), and period-filtered **Recent Request Telemetry Log** (`Today`, `7D`, `30D`, `All-Time`).
 - **Desktop Reliability Fixes**:
   - **Foreground Native Windows Folder Picker**: Native Win32 COM `IFileOpenDialog` bound to `GetForegroundWindow()` so **Browse Folder** never opens behind the app window.
-  - **Web Worker Heartbeat & Pooled Connection Recovery**: Eliminated background-tab `"Failed to fetch"` timeouts via an unthrottled Web Worker ping, 90s idle grace window, 30s pooled TCP idle timeout, and pre-stream socket retry, plus high-contrast Light Theme amber continuation banners.
+  - **Web Worker Heartbeat & Pooled Connection Recovery**: Eliminated background-tab `"Failed to fetch"` timeouts via an unthrottled Web Worker ping (`/api/lifecycle/ping`), 90s idle grace window, 30s pooled TCP idle timeout, and pre-stream socket retry, plus high-contrast Light Theme amber continuation banners.
 
 ---
 
@@ -64,7 +79,7 @@ Introduces **Pro Multi-File Workspace Project Execution** (with automatic `.venv
 
 - **Pro Multi-Context File Attachment**: Added multi-file context selection in both **AI Assistant Chat** (`+ Files PRO`) and **DCN Code Generator** (`+ Multi-Context Files PRO`), plus seamless **Continue Generating** in Chat and Code Generator when responses hit token limits.
 - **Individual Multi-File Saving from Chat**:
-  - Added heading/numbered-list path extraction so code blocks pick up exact relative paths (e.g., `src/index.js`, `src/components/Header.jsx`) and message-level **`Write to /<folder>`** defaults to **`Individual Files (N)`** mode instead of saving prose as `.md`.
+  - Added heading/numbered-list path extraction (`extractFilePathFromHeadingLine`) so code blocks pick up exact relative paths (e.g., `src/index.js`, `src/components/Header.jsx`) and message-level **`Write to /<folder>`** defaults to **`Individual Files (N)`** mode instead of saving prose as `.md`.
 - **Cloud API & Remote Ollama / LM Studio Setup Guide**: Added [LLM_PROVIDER_SETUP_GUIDE.md](LLM_PROVIDER_SETUP_GUIDE.md) covering Gemini, Claude, OpenAI, Nebius API keys, local laptop Ollama/LM Studio setup, and remote server / SSH tunnel topologies.
 
 ---
@@ -74,13 +89,13 @@ Introduces **Pro Multi-File Workspace Project Execution** (with automatic `.venv
 ### 🌟 Highlights
 Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reasoning, documentation, diagramming, and analytics suite supporting **7 Cloud & Local LLM providers**, **Community & Pro Editions**, and a **Dual-Layer `AES-256-GCM` Encrypted Key Vault**.
 
-- **Dual-Layer Zero-Plaintext Encrypted Key Vault**:
-  - **Layer 1 (Default — Automatic OS Vault)**: Encrypts all 7 sensitive API and license keys in `settings.json` (`dcn-enc:v1:...`) via **Windows DPAPI**, **macOS Keychain**, or **Linux Machine+User HKDF**.
+- **Dual-Layer Zero-Plaintext Encrypted Key Vault (`AES-256-GCM`)**:
+  - **Layer 1 (Default — Automatic OS Vault)**: Encrypts all 7 sensitive API and license keys in `settings.json` (`dcn-enc:v1:...`) via **Windows DPAPI (`CryptProtectData`)**, **macOS Keychain**, or **Linux Machine+User HKDF**.
   - **Layer 2 (Optional — Memory-Only Master Passphrase Lock)**: Derives the 256-bit key strictly in RAM via **600,000 iterations of `PBKDF2-HMAC-SHA256`**, with top-bar **`Lock Vault` / `Unlock Vault`** toggle, passphrase rotation, and self-service **`Forgot Passphrase? Reset Vault & Wipe Saved Keys`**.
 - **Unified `DCN-AI-Assistant` Config Directory**: Standardized config, analytics, and log storage under `DCN-AI-Assistant/` across Windows, macOS, and Linux, with automatic one-time migration from legacy `NebiusCodeAgent/`.
-- **Model Thinking Controls & Direct Folder Writing**: Added **`Display Thinking`**, **`Write Thinking to File`** (syntax-valid comments `#`, `//`, `REM`, `--`, `<!-- -->`, `/* */` for code files or Markdown blockquotes for docs), unlocked **`Selected Folder:`** for all editions, and automatic thinking suppression in Code Gen, Docs Gen, and Diagram Studio.
+- **Model Thinking Controls & Direct Folder Writing**: Added **`Display Thinking`**, **`Write Thinking to File`** (syntax-valid comments `#`, `//`, `REM`, `--`, `<!-- -->`, `/* */` for code files or Markdown blockquotes for docs), unlocked **`Selected Folder:`** for all editions, and automatic thinking suppression (`newThinkTagStripper`) in Code Gen, Docs Gen, and Diagram Studio.
 - **Workspace & UX Enhancements**:
-  - Unlocked **Bash, PowerShell, and Windows Batch** in Community Playground + **Automatic File Extension Lock** + **Ubuntu Zero-`sudo` Python** + `pkexec` graphical prompt.
+  - Unlocked **Bash, PowerShell, and Windows Batch** in Community Playground + **Automatic File Extension Lock (`isFileLocked`)** + **Ubuntu Zero-`sudo` Python (`uv`)** + `pkexec` graphical prompt.
   - **AI Diagram Studio**: Theme-synced **Popup Window** with `normalizeSvgForPopup`, clean **Print / Save PDF**, and Pro **`Hide PDF Logo/Watermark`**.
   - **Tab 6 — Usage & Token Analytics *(New Tab)***: Community Today per-model totals; Pro historical breakdowns, `TTFT`, `tok/s`, 7d/30d charts, and **CSV Export**.
   - **Silent Windows GUI (`-H=windowsgui`)**, **Dark Theme by default + Light Theme toggle**, **Editor-Only Font Scaling (`A-` / `A+`)** with `100dvh` viewport lock, and branded native `<dialog>` **`ExitConfirmModal.jsx`**.
@@ -89,7 +104,7 @@ Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reas
 
 ## Release `2026-11-27` — Unlimited Local LLM Streaming & Live Reasoning Deltas
 
-- **Unlimited SSE Stream Duration (`main.go`, `nebius.go`)**: Removed the 10-minute `http.Server.WriteTimeout` and `httpClient.Timeout` cutoffs (`0` timeout, user-cancellable via **Stop**) so slow local LM Studio / Ollama models (`~3 tok/s`) never disconnect mid-generation with `context canceled`.
+- **Unlimited SSE Stream Duration**: Removed the 10-minute `http.Server.WriteTimeout` and `httpClient.Timeout` cutoffs (`0` timeout, user-cancellable via **Stop**) so slow local LM Studio / Ollama models (`~3 tok/s`) never disconnect mid-generation with `context canceled`.
 - **Live Local Reasoning Stream**: Added streaming extraction for `delta.reasoning_content` and `delta.reasoning` across OpenAI-compatible local inference servers (Qwen 3.5, DeepSeek-R1).
 
 ---
@@ -97,8 +112,8 @@ Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reas
 ## Release `2026-11-26` — Community vs. Pro Edition Split, Offline Ed25519 Licensing & Local LLM Discovery
 
 - **Community vs. Pro Build Architecture (`edition_*.go`, `license.go`, `tools/license-gen`)**:
-  - Introduced build-tag separation (`Community`, `Pro`, and `Pro-Dev`) with hardware-derived **Machine ID**, offline **Ed25519** signature verification, 15-day Trial support, and duplicate-trial protection in `licenses.csv`.
-- **Local & Self-Hosted LLM Support**:
+  - Introduced build-tag separation (`Community`, `Pro`, and `Pro-Dev`) with hardware-derived **Machine ID** (`DCN-MCH-XXXX-XXXX-XXXX`), offline **Ed25519** signature verification (`DCN-PRO-...`), 15-day Trial support, and duplicate-trial protection in `licenses.csv`.
+- **Local & Self-Hosted LLM Support (`Pro`)**:
   - Added **Ollama (`:11434`)**, **LM Studio (`:1234`)**, **vLLM (`:8000`)**, and **Custom Self-Hosted** endpoints with `/api/llm/local/models` auto-discovery and one-click presets in Settings.
 - **Settings UI & Windows Path Normalization**:
   - Widened **DCN Settings & API** into a 2-column layout displaying licensed user `Name` and `Email`.
@@ -109,9 +124,9 @@ Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reas
 
 ## Release `2026-11-22` — Playground Runtime Installer, CLI Args/Stdin & Per-Folder Chat History
 
-- **Language Playground Runtime Installer & Upgrade Manager (`playground.go`, `PlaygroundView.jsx`)**:
+- **Language Playground Runtime Installer & Upgrade Manager**:
   - Added one-click **Install** and **Upgrade to Latest** across all Playground languages (using `winget`/`rustup` on Windows, Homebrew/`rustup` on macOS, and user-space Go/Node/Rust + `apt-get` on Linux) with editable custom commands (`Customize Cmd`) and immediate `PATH` enrichment.
-- **CLI Arguments & Standard Input**:
+- **CLI Arguments (`Args`) & Standard Input (`Stdin`)**:
   - Added an **Args / Stdin** drawer and quote-aware `splitCommandArgs` parser so Playground scripts can accept dynamic flags and multi-line `stdin` without hardcoding inputs.
 - **Persistent Per-Folder Hidden Chat History (`chat_history.go`, `hidden_*.go`)**:
   - Persists conversations automatically in hidden timestamped `.dcn-chat-YYYY-MM-DD_HH-mm-ss.json` files scoped to the active working folder (root or subfolder), with **History Drawer** session switching and multi-session context checkboxes.
@@ -124,8 +139,8 @@ Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reas
 
 ## Release `2026-11-17` – `2026-11-19` — Multi-Provider LLM Engine, Model Browser & Markdown Alignment
 
-- **Multi-Provider Cloud LLM Integration (`models.go`, `nebius.go`, `settings.go`)**:
-  - Expanded from Nebius-only to **Anthropic Claude**, **Google Gemini** (`streamGenerateContent?alt=sse`), **OpenAI** (including GPT-6.2/6.1/6/5.4), and **Nebius Token Factory**, with per-provider API key fields, grouped model dropdowns (`<GroupedModelOptions />`), and a searchable **Browse All Provider Models** modal.
+- **Multi-Provider Cloud LLM Integration**:
+  - Expanded from Nebius-only to **Anthropic Claude** (`/v1/messages`), **Google Gemini** (`streamGenerateContent?alt=sse`), **OpenAI** (including GPT-6.2/6.1/6/5.4), and **Nebius Token Factory**, with per-provider API key fields, grouped model dropdowns (`<GroupedModelOptions />`), and a searchable **Browse All Provider Models** modal.
 - **Current-Date Prompt Context (`currentDateContext()`)**:
   - Injected today's system date into LLM system prompts so generated docs and headers no longer emit random/stale dates.
 - **`react-markdown` v9 Alignment & Table Fix**:
