@@ -2,6 +2,23 @@
 
 ---
 
+## Release `2026-12-19` — Model Catalog Update, WebPortal & GitHub Docs Links & Production Launch Polish
+
+### 🌟 Highlights
+Removes the unavailable `Gemini 4 Argon` preset (with automatic seamless fallback to `Gemini 4 Hydrogen` for existing configurations), adds direct **WebPortal Licensing** (`https://aichat.digitalcloudnest.com/`) and **GitHub Product Docs** hyperlinks inside **DCN Settings & API**, standardizes corporate copyright links to `https://www.digitalcloudnest.com/`, and ensures silent background GUI startup across all Windows builds.
+
+- **Gemini Model Catalog & Automatic Preset Migration**:
+  - Removed the unavailable `gemini-4-argon` preset from the active Gemini catalog (`Gemini 4 Hydrogen`, `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 3.8 Flash`, `Gemini 3.6 Flash`, and `Gemini 3.5 Flash-Lite` remain active).
+  - Added `NormalizeModelID` migration across settings load/save, endpoint resolution, and streaming so any previously saved `gemini-4-argon` selection transparently upgrades to `gemini-4-hydrogen`.
+- **Direct WebPortal Licensing, GitHub Docs & Corporate URLs in Settings**:
+  - Updated all Pro activation, upgrade, download, and license-renewal links in **DCN Settings, License & Multi-Provider API** and backend notices to point directly to `https://aichat.digitalcloudnest.com/`.
+  - Added one-click **`Docs`** (header) and **`GitHub Docs`** (footer) hyperlinks opening `https://github.com/digitalcloudnest/dcn-ai-assistant/tree/main/docs`.
+  - Standardized all copyright notices across the desktop UI and documentation to `© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://www.digitalcloudnest.com/)). All rights reserved.`.
+- **Silent Windows GUI Flag for Local `Pro-Dev` Build** (`build-pro-dev.bat`):
+  - Added `-H=windowsgui` to `build-pro-dev.bat` matching `build-cross.bat` and `build.bat` so Windows builds launch without opening a background CMD window.
+
+---
+
 ## Release `2026-12-06` — Pro/Trial License Persistence Fix, OS First-Launch Guides & Role Support Channels
 
 ### 🌟 Highlights
@@ -148,4 +165,4 @@ Transformed **DCN AI Assistant** into a full cross-platform desktop coding, reas
 
 ---
 
-© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://www.digitalcloudnest.com/)). All rights reserved.

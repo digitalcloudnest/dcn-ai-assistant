@@ -31,7 +31,7 @@ Practical, step-by-step recipes showing how to combine **DCN AI Assistant's** 6 
 
 ## Recipe 2: Inspect Model Thinking & Write Code with Syntax-Commented Reasoning to a Selected Subfolder
 
-**Goal**: Ask a reasoning model (`DeepSeek V4 Pro`, `Claude Opus 5.5`, or `Gemini 4 Argon`) to design an algorithm in Chat, inspect its chain of thought, and save both the code and the model's reasoning directly into a selected subfolder so the file still runs without syntax errors.
+**Goal**: Ask a reasoning model (`DeepSeek V4 Pro`, `Claude Opus 5.5`, or `Gemini 4 Hydrogen`) to design an algorithm in Chat, inspect its chain of thought, and save both the code and the model's reasoning directly into a selected subfolder so the file still runs without syntax errors.
 
 1. In the **DCN AI Assistant** panel header, ensure **`Display Thinking`** is toggled **ON**.
 2. In the Chat sub-header, choose your target subfolder in **`Selected Folder:`** (for example, `/algorithms`) and check **`Write Thinking to File`**.
@@ -159,4 +159,4 @@ Practical, step-by-step recipes showing how to combine **DCN AI Assistant's** 6 
 
 ---
 
-© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://DigitalCloudNest.com)). All rights reserved.
+© 2026 DigitalCloudNest ([DigitalCloudNest.com](https://www.digitalcloudnest.com/)). All rights reserved.

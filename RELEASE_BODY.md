@@ -1,14 +1,21 @@
-# DCN AI Assistant `v2026.12.06` — Community & Pro Editions
+# DCN AI Assistant `v2026.12.19` — Community & Pro Editions
 
 Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid diagram studio, 15-language + multi-file project execution playground, and Dual-Layer `AES-256-GCM` Key Vault for **Windows**, **macOS**, and **Ubuntu/Linux**.
 
+🌐 **Official Portal & 15-Day Free Pro Trial**: [https://aichat.digitalcloudnest.com/](https://aichat.digitalcloudnest.com/) • 🏢 **DigitalCloudNest**: [https://www.digitalcloudnest.com/](https://www.digitalcloudnest.com/)
+
 ---
 
-## 🛠️ What's New in `v2026.12.06`
+## 🛠️ What's New in `v2026.12.19`
 
-- **Pro & 15-Day Free Trial License Persistence Fix**: Resolved an issue where activating an offline Ed25519 Pro or 15-Day Trial license key in **DCN Settings & API** and then clicking **Save Settings** could clear the active license key and revert the session to Community mode. License keys now remain strictly preserved across all Settings saves and app restarts on Windows, macOS, and Ubuntu/Linux.
-- **Community & Pro First-Launch & Integrity Verification Guides**: Expanded `SHA256SUMS.txt` verification and OS first-launch instructions below for both **Community** (`DCN-AI-Assistant-*`) and **Pro** (`DCN-AI-Assistant-Pro-*`) binaries across Windows SmartScreen, macOS Gatekeeper, and Ubuntu/Linux.
-- **Dedicated `[AI Chat]` Support & Licensing Channels**: Standardized direct support (`support@DigitalCloudNest.com`), licensing/trials (`billing@DigitalCloudNest.com`), product queries (`queries@DigitalCloudNest.com`), and security disclosure (`security@DigitalCloudNest.com`) channels across all documentation.
+- **Direct WebPortal Licensing & One-Click GitHub Docs in Settings**:
+  - Updated all Pro license activation, upgrade, download, and renewal hyperlinks in **DCN Settings, License & Multi-Provider API** to link directly to **[https://aichat.digitalcloudnest.com/](https://aichat.digitalcloudnest.com/)**.
+  - Added one-click **`Docs`** (header) and **`GitHub Docs`** (footer) buttons in Settings opening the official documentation suite on GitHub (`https://github.com/digitalcloudnest/dcn-ai-assistant/tree/main/docs`).
+  - Standardized all corporate copyright hyperlinks across the desktop UI and documentation to `© 2026 DigitalCloudNest (https://www.digitalcloudnest.com/). All rights reserved.`.
+- **Gemini Model Catalog Cleanup & Seamless Preset Migration**:
+  - Removed the retired `Gemini 4 Argon` preset from the active Gemini catalog (`Gemini 4 Hydrogen`, `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 3.8 Flash`, `Gemini 3.6 Flash`, and `Gemini 3.5 Flash-Lite` remain active) and added automatic migration so any previously saved `gemini-4-argon` setting transparently upgrades to `gemini-4-hydrogen`.
+- **Pro & 15-Day Free Trial License Persistence & Silent Windows GUI**:
+  - Preserves activated offline Ed25519 Pro / Trial license keys across all Settings updates and app restarts, and enforces silent Windows GUI launch (`-H=windowsgui`) with zero background console window across all Windows executables.
 
 ---
 
@@ -51,18 +58,18 @@ Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid di
   ./DCN-AI-Assistant-Pro-linux-amd64
   ```
 
-### `SHA256SUMS.txt` (`v2026.12.06`)
+### `SHA256SUMS.txt` (`v2026.12.19`)
 ```text
-6c7610facaf495fcb81da0b31f232a11529002444ea6857bdc3682c1a49694e3  DCN-AI-Assistant-linux-amd64
-aaa09d4b740d42deef3cb2aa9651000bcd955db07eb5195bc3cd43baebe78c45  DCN-AI-Assistant-linux-arm64
-b5c0d90dffae1667bc7899a5ab0b8215b4f62d9c5b28c937046ffa497a285e28  DCN-AI-Assistant-macos-amd64
-e5b61cec207cb660ccdbbfbf2e33c714e6a148859451d6a9d95d13521bd1df59  DCN-AI-Assistant-macos-arm64
-4a068988339c10cf25a843e3cee1dcc3aae51ff344598731529184f8720fad74  DCN-AI-Assistant-Pro-linux-amd64
-097d7bfa30a47c2f0225837e62536508ac79c86fcc3a25aa79e38808a4ad3ef2  DCN-AI-Assistant-Pro-linux-arm64
-f143b1f6723cfa9759c092b50f8b5f5f5003bc6e2563011a3d3ff1529aab5924  DCN-AI-Assistant-Pro-macos-amd64
-c68118a65dd0c0f6f2c0b9676b26dc1c1eb98cf1ea779c702735dec638fd9aab  DCN-AI-Assistant-Pro-macos-arm64
-f41726ca07fe7de8df8c4f62e2806ec852ed7fc238a969e3b26e10ea92caeec1  DCN-AI-Assistant-Pro-windows-amd64.exe
-4e9c3781617624c964261d9d8f5f21bfc3a68f46adea6c71164e56ce81d71a8c  DCN-AI-Assistant-windows-amd64.exe
+abe4145dba2996e6714ea85f0069cbefa5d8b4095c17c12d2134b6bb4b584aaf  DCN-AI-Assistant-linux-amd64
+a321cffd59872681c5ab5e9f2fcdce21a1551cb238bc82dd1dc53219ce17d660  DCN-AI-Assistant-linux-arm64
+0ea1a15b91ea353ed162d6c7df9fb36e2abac1d7baf55359f9411ee1d518ea80  DCN-AI-Assistant-macos-amd64
+01bc28d634359b002a0339a200918f904824cafe313b890d6dddb136e32146ad  DCN-AI-Assistant-macos-arm64
+cf036f5c7f091dbedef89d67c16ec37f4bb3642194dfc401002a62695662b383  DCN-AI-Assistant-Pro-linux-amd64
+9d158842535fb04fb1384bbcc88661b8aaa71c264068ebf235d016e8c2cfe45c  DCN-AI-Assistant-Pro-linux-arm64
+d679c2e56c248ca5c283b1cdae7bbd7293eba36a055f9c29ce52bf6f81e53e7c  DCN-AI-Assistant-Pro-macos-amd64
+2607060faccf6f76286c43ecb43a1bb0dece195a43c8c26489d3f33e62d7a9b1  DCN-AI-Assistant-Pro-macos-arm64
+d29db8e9dd41122c71569ae2d9f53ae4f235feed445b80e1ed8745fce98d04d4  DCN-AI-Assistant-Pro-windows-amd64.exe
+9f85cfb89e5d8d0976ea04a3b28f6831bf624905864044f5cb8fda82fb2db3d8  DCN-AI-Assistant-windows-amd64.exe
 ```
 
 📖 **Full Documentation**: [Quick Start Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/QUICK_START.md) • [Features & Logging Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/FEATURES_GUIDE.md) • [Security Whitepaper](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/SECURITY_WHITEPAPER.md) • [Release Notes](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/RELEASE_NOTES.md)

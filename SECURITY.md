@@ -12,7 +12,7 @@ If you discover a security issue in DCN AI Assistant, please report it privately
 - **Subject**: `[AI Chat] [SECURITY] <Short Summary>`
 - **Include**:
   - Operating system & architecture (e.g., Windows 11 x64, Ubuntu 24.04 amd64, macOS arm64)
-  - Edition & release tag (e.g., `v2026.12.06` Community or Pro)
+  - Edition & release tag (e.g., `v2026.12.19` Community or Pro)
   - Steps to reproduce and potential impact
 
 We aim to acknowledge reports within **48 hours** and coordinate a fix before any public disclosure.
