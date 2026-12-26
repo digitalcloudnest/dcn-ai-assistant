@@ -71,7 +71,7 @@ xattr -d com.apple.quarantine DCN-AI-Assistant-macos-arm64 2>/dev/null || true
 If you are running **`DCN-AI-Assistant-Pro`**:
 1. Open **DCN Settings & API** and locate the **License & Edition** section.
 2. Click **Copy** next to your hardware **Machine ID** (`DCN-MCH-XXXX-XXXX-XXXX`).
-3. Send your Machine ID to obtain an offline Ed25519-signed license key (`DCN-PRO-...`).
+3. Submit your Machine ID at **[https://ai-ide.digitalcloudnest.com/](https://ai-ide.digitalcloudnest.com/)** to claim your **15-Day Free Pro Trial** or purchase an offline Ed25519-signed Pro license key (`DCN-PRO-...`).
 4. Paste the `DCN-PRO-...` key into the **Pro License Key** box and click **Activate License**.
 5. The status badge immediately turns green (**`PRO ACTIVE`**) and displays your plan (`trial`, `pro`, or `enterprise`), expiry date, and remaining days.
 

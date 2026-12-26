@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ai-ide.digitalcloudnest.com/"><strong>🌐 Official Portal &amp; 15-Day Free Pro Trial</strong></a> •
   <a href="https://github.com/digitalcloudnest/dcn-ai-assistant/releases/latest"><strong>📥 Download Latest Release (Windows • macOS • Linux)</strong></a> •
   <a href="docs/QUICK_START.md"><strong>🚀 Quick Start</strong></a> •
   <a href="docs/VALUE_PROPOSITION_USP.md"><strong>💎 Top 10 USPs</strong></a> •
@@ -31,7 +32,7 @@
 
 ## 📥 Download & Verify Integrity
 
-Download the pre-built executable for your operating system from **[GitHub Releases](https://github.com/digitalcloudnest/dcn-ai-assistant/releases/latest)**:
+Download the pre-built executable for your operating system from the **[Official DCN Portal (`ai-ide.digitalcloudnest.com`)](https://ai-ide.digitalcloudnest.com/)** or **[GitHub Releases](https://github.com/digitalcloudnest/dcn-ai-assistant/releases/latest)**:
 
 | Operating System | Community Edition (Free) | Pro Edition (15-Day Free Trial / Licensed) |
 | :--- | :--- | :--- |

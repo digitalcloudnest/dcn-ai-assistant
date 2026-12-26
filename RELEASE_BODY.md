@@ -1,15 +1,15 @@
-# DCN AI Assistant `v2026.12.19` — Community & Pro Editions
+# DCN AI Assistant `v2026.12.26` — Community & Pro Editions
 
 Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid diagram studio, 15-language + multi-file project execution playground, and Dual-Layer `AES-256-GCM` Key Vault for **Windows**, **macOS**, and **Ubuntu/Linux**.
 
-🌐 **Official Portal & 15-Day Free Pro Trial**: [https://aichat.digitalcloudnest.com/](https://aichat.digitalcloudnest.com/) • 🏢 **DigitalCloudNest**: [https://www.digitalcloudnest.com/](https://www.digitalcloudnest.com/)
+🌐 **Official Portal & 15-Day Free Pro Trial**: [https://ai-ide.digitalcloudnest.com/](https://ai-ide.digitalcloudnest.com/) • 🏢 **DigitalCloudNest**: [https://www.digitalcloudnest.com/](https://www.digitalcloudnest.com/)
 
 ---
 
-## 🛠️ What's New in `v2026.12.19`
+## 🛠️ What's New in `v2026.12.26`
 
 - **Direct WebPortal Licensing & One-Click GitHub Docs in Settings**:
-  - Updated all Pro license activation, upgrade, download, and renewal hyperlinks in **DCN Settings, License & Multi-Provider API** to link directly to **[https://aichat.digitalcloudnest.com/](https://aichat.digitalcloudnest.com/)**.
+  - Updated all Pro license activation, upgrade, download, and renewal hyperlinks in **DCN Settings, License & Multi-Provider API** to link directly to **[https://ai-ide.digitalcloudnest.com/](https://ai-ide.digitalcloudnest.com/)**.
   - Added one-click **`Docs`** (header) and **`GitHub Docs`** (footer) buttons in Settings opening the official documentation suite on GitHub (`https://github.com/digitalcloudnest/dcn-ai-assistant/tree/main/docs`).
   - Standardized all corporate copyright hyperlinks across the desktop UI and documentation to `© 2026 DigitalCloudNest (https://www.digitalcloudnest.com/). All rights reserved.`.
 - **Gemini Model Catalog Cleanup & Seamless Preset Migration**:
@@ -58,18 +58,18 @@ Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid di
   ./DCN-AI-Assistant-Pro-linux-amd64
   ```
 
-### `SHA256SUMS.txt` (`v2026.12.19`)
+### `SHA256SUMS.txt` (`v2026.12.26`)
 ```text
-abe4145dba2996e6714ea85f0069cbefa5d8b4095c17c12d2134b6bb4b584aaf  DCN-AI-Assistant-linux-amd64
-a321cffd59872681c5ab5e9f2fcdce21a1551cb238bc82dd1dc53219ce17d660  DCN-AI-Assistant-linux-arm64
-0ea1a15b91ea353ed162d6c7df9fb36e2abac1d7baf55359f9411ee1d518ea80  DCN-AI-Assistant-macos-amd64
-01bc28d634359b002a0339a200918f904824cafe313b890d6dddb136e32146ad  DCN-AI-Assistant-macos-arm64
-cf036f5c7f091dbedef89d67c16ec37f4bb3642194dfc401002a62695662b383  DCN-AI-Assistant-Pro-linux-amd64
-9d158842535fb04fb1384bbcc88661b8aaa71c264068ebf235d016e8c2cfe45c  DCN-AI-Assistant-Pro-linux-arm64
-d679c2e56c248ca5c283b1cdae7bbd7293eba36a055f9c29ce52bf6f81e53e7c  DCN-AI-Assistant-Pro-macos-amd64
-2607060faccf6f76286c43ecb43a1bb0dece195a43c8c26489d3f33e62d7a9b1  DCN-AI-Assistant-Pro-macos-arm64
-d29db8e9dd41122c71569ae2d9f53ae4f235feed445b80e1ed8745fce98d04d4  DCN-AI-Assistant-Pro-windows-amd64.exe
-9f85cfb89e5d8d0976ea04a3b28f6831bf624905864044f5cb8fda82fb2db3d8  DCN-AI-Assistant-windows-amd64.exe
+fb3b39f82efbbaa1ba7f9cb1684e7d1788a72afc750edb13909a5c99cd6d0468  DCN-AI-Assistant-linux-amd64
+f3d9f5f9057de3ab00ad0778c6ab776efdef965db7cb9ba6405cf2e2f883f027  DCN-AI-Assistant-linux-arm64
+3f12842f91b6c5395a289d62f61a0810ef792b90649b5fc6a54d0464afa4c05c  DCN-AI-Assistant-macos-amd64
+a6ae0e3939df06cd35adf09d75fd1b5c11d998920407d40486f33d923080e85e  DCN-AI-Assistant-macos-arm64
+9de4420ecc969d4b774e19cff0433f4580ddc29c3d3aa385895c559963160fc0  DCN-AI-Assistant-Pro-linux-amd64
+725fec1b724773814cbdc4a810d7e1aea78832a21a640d79ccd3635a8ca3031a  DCN-AI-Assistant-Pro-linux-arm64
+8da67811cc7c43472db8a9adaa84ba80aa4d29511114bd734f8749ea17189513  DCN-AI-Assistant-Pro-macos-amd64
+2e81f2fec651231fd86a120930ad6cb7d8c2c9bfe007ede93737368be0c2c2bf  DCN-AI-Assistant-Pro-macos-arm64
+5007d9881e5ea243a3345c07dac6c228ec9335a194a095f09928fdb4993b401f  DCN-AI-Assistant-Pro-windows-amd64.exe
+361999f9659dce3370aeb92c829e00e25b3c42db32d358ad7a53a65e67a9c4bb  DCN-AI-Assistant-windows-amd64.exe
 ```
 
 📖 **Full Documentation**: [Quick Start Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/QUICK_START.md) • [Features & Logging Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/FEATURES_GUIDE.md) • [Security Whitepaper](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/SECURITY_WHITEPAPER.md) • [Release Notes](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/RELEASE_NOTES.md)
