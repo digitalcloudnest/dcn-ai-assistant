@@ -70,19 +70,22 @@ Modern software engineers and technical architects face a painful trade-off when
 
 ---
 
-## 3. Competitive Comparison Matrix
+## 3. Competitive Comparison Matrix (vs. Cursor, ChatGPT Desktop & Open WebUI)
 
-| Capability | DCN AI Assistant | Browser AI Chat (ChatGPT / Claude Web) | Heavy Electron AI IDEs (Cursor / Windsurf) | CLI Coding Agents |
+| Capability | **DCN AI Assistant** | **Cursor** *(Electron IDE Fork)* | **ChatGPT Desktop** | **Open WebUI** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Deployment Footprint** | **Single ~18 MB Portable Binary** | Web Browser Only | 500 MB+ Installer / 1.5 GB RAM | Node/Python CLI + Dependencies |
-| **API Key Storage on Disk** | **Dual-Layer `AES-256-GCM` Vault (DPAPI/Keychain + 600k PBKDF2 RAM Passphrase)** | Cloud Account Session | Plain-text config / Cloud Account | Plain-text `.env` / JSON |
-| **Simultaneous Multi-Provider Support** | **7 Providers (Claude, Gemini, Nebius, OpenAI, Ollama, vLLM, Custom)** | 1 Provider per Website | Proprietary Proxy / Limited BYOK | Usually 1–2 Providers |
-| **Direct Local Workspace Read/Write** | **Yes (`Write to /<Selected Folder>` & Multi-File Batch Write)** | No (Manual Copy/Paste) | Yes | Yes (Terminal Only) |
+| **Deployment Footprint** | **Single `~8 MB` Portable Binary (Zero Runtime)** | 500 MB+ Installer / 1.5 GB RAM | Vendor Companion App | Docker / Python Stack (`1–2 GB+`) |
+| **Prompt & Code Routing** | **100% Direct `127.0.0.1` → Provider (Zero Proxy)** | Vendor Cloud Proxy | OpenAI Cloud Only | Self-Hosted Server |
+| **API Key & Chat Storage on Disk** | **Dual-Layer `AES-256-GCM` Vault + Sealed `.dcnchat`** | Cloud Session / Plain-text Config | Cloud Account Session | Unencrypted SQLite / Server DB |
+| **Simultaneous Multi-Provider Support** | **7 Providers (Claude, Gemini, Nebius, OpenAI, Ollama, LM Studio, vLLM)** | Vendor Models / Limited BYOK | OpenAI Only | Ollama & OpenAI-Compatible APIs |
+| **Direct Local Workspace Read/Write** | **Yes (`Write to /<Selected Folder>` & Multi-File Batch Write)** | Yes | Limited Read / Copy-Paste | No (Browser Chat UI Only) |
 | **Model Thinking Syntax-Comment File Write** | **Yes (`#`, `//`, `REM`, `--`, `/* */` comments + Markdown blockquote)** | No | No | No |
-| **Built-In 15-Language Playground & Multi-File Project Runner** | **Yes (incl. Terraform HCL, `.venv` Auto-Deps, Live Server & Zero-`sudo` Runtimes)** | No Local File/Compiler Access | Requires Manual Terminal Setup | Terminal Only |
-| **Integrated Mermaid Studio + Clean PDF Export** | **Yes (50/50 Split + Popout + Pro Watermark-Free PDF)** | Basic Static Preview | Requires 3rd-Party Extensions | No Visual Canvas |
-| **Built-In Local Token, `TTFT` & `tok/s` Analytics** | **Yes (Period Filters + Per-Model Stacked Chart + CSV Export)** | No | Vendor Billing Dashboard Only | Basic Session Counter |
-| **100% Offline Air-Gapped Operation (Local LLM + License)** | **Yes (Ollama / LM Studio / vLLM + Offline Ed25519 Key)** | No | No (Requires Cloud Auth Server) | Partial |
+| **Built-In 15-Language Playground & Multi-File Runner** | **Yes (incl. Terraform HCL, `.venv` Auto-Deps & Live Server)** | Manual Terminal Setup | Cloud Sandbox Only | Pyodide / Server Sandbox Only |
+| **Integrated 5-Mode Docs & Mermaid PDF Studio** | **Yes (50/50 Split + Popout + Pro Watermark-Free PDF)** | Requires 3rd-Party Extensions | Static Snippets | Inline Mermaid Chat Render |
+| **Built-In Local Token, `TTFT` & `tok/s` Analytics** | **Yes (Period Filters + Per-Model Stacked Chart + CSV Export)** | Vendor Billing Dashboard Only | No | Basic Usage Plugins |
+| **100% Air-Gapped Offline Operation** | **Yes (Local Ollama / LM Studio / vLLM + Offline Ed25519 Key)** | No (Requires Cloud Sign-In) | No (Cloud Required) | Yes (Requires Docker/Python) |
+
+🌐 **Download Free Community Edition or Claim a 15-Day Free Pro Trial**: [https://ai-ide.digitalcloudnest.com](https://ai-ide.digitalcloudnest.com/)
 
 ---
 

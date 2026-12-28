@@ -9,6 +9,13 @@
 </p>
 
 <p align="center">
+  <a href="https://ai-ide.digitalcloudnest.com/"><img src="https://img.shields.io/badge/Portal_%26_15--Day_Free_Trial-ai--ide.digitalcloudnest.com-2563eb?style=flat-square" alt="Official Portal" /></a>
+  <a href="https://github.com/digitalcloudnest/dcn-ai-assistant/releases/latest"><img src="https://img.shields.io/badge/Single_Portable_Binary-~8_MB_(Win_%E2%80%A2_macOS_%E2%80%A2_Linux)-10b981?style=flat-square" alt="Single Binary ~8 MB" /></a>
+  <a href="docs/SECURITY_WHITEPAPER.md"><img src="https://img.shields.io/badge/Key_Vault-Dual--Layer_AES--256--GCM-f59e0b?style=flat-square" alt="AES-256-GCM Key Vault" /></a>
+  <a href="docs/LLM_PROVIDER_SETUP_GUIDE.md"><img src="https://img.shields.io/badge/LLMs-Claude_%E2%80%A2_Gemini_%E2%80%A2_OpenAI_%E2%80%A2_Nebius_%E2%80%A2_Ollama-7c3aed?style=flat-square" alt="7 Cloud & Local LLM Providers" /></a>
+</p>
+
+<p align="center">
   <a href="https://ai-ide.digitalcloudnest.com/"><strong>🌐 Official Portal &amp; 15-Day Free Pro Trial</strong></a> •
   <a href="https://github.com/digitalcloudnest/dcn-ai-assistant/releases/latest"><strong>📥 Download Latest Release (Windows • macOS • Linux)</strong></a> •
   <a href="docs/QUICK_START.md"><strong>🚀 Quick Start</strong></a> •
@@ -69,6 +76,24 @@ Download the pre-built executable for your operating system from the **[Official
 | **Usage & Token Analytics** | Today's per-model totals | **Daily / Weekly / Monthly / All-Time** trends, **Group by Model**, latency/`TTFT`/`tok/s` & **CSV Export** |
 | **Dual-Layer Vault & 6-Level Logs** | Layer 1 OS Vault + Layer 2 Passphrase + `app.log` & daily `TRACE`..`FATAL` logs (30d purge) | Layer 1 OS Vault + Layer 2 Passphrase + `app.log` & daily `TRACE`..`FATAL` logs (30d purge) |
 
+👉 **Claim your 15-Day Free Pro Trial or download verified binaries at [https://ai-ide.digitalcloudnest.com](https://ai-ide.digitalcloudnest.com/)**.
+
+---
+
+## ⚔️ How DCN AI Assistant Compares (vs. Cursor, ChatGPT Desktop & Open WebUI)
+
+| Dimension | **DCN AI Assistant** | **Cursor** *(Electron IDE Fork)* | **ChatGPT Desktop** | **Open WebUI** |
+| :--- | :--- | :--- | :--- | :--- |
+| **Install & Footprint** | **Single `~8 MB` portable binary** *(zero external runtime or installer)* | `~500 MB+` Electron installer / `1–2 GB` RAM | Vendor desktop companion app | Docker / Python server stack (`1–2 GB+` image) |
+| **Code & Prompt Routing** | **100% Direct `127.0.0.1` → Chosen Cloud or Local LLM** *(zero proxy server)* | Routes prompts & codebase indexing via vendor cloud | OpenAI cloud servers only | Local/self-hosted server → configured backend |
+| **LLM Provider Choice** | **7 Providers**: Claude, Gemini, OpenAI, Nebius + **Ollama, LM Studio, vLLM** *(switch mid-chat)* | Vendor subscription models *(limited BYOK)* | OpenAI models only | Ollama & OpenAI-compatible endpoints |
+| **API Key & Chat Storage Security** | **Dual-Layer `AES-256-GCM` Vault** *(OS DPAPI/Keychain + 600k PBKDF2 RAM Passphrase)* + **Sealed `.dcnchat`** | Cloud session / plaintext local config | Cloud account session | Unencrypted SQLite / server DB by default |
+| **Local Workspace Read/Write & Editor** | **Built-in Multi-Tab Code Editor**, Explorer tree pickers & 1-click multi-file workspace writes | Full VS Code fork | Read-only companion / manual copy-paste | Browser chat UI only *(no local repo file writer)* |
+| **Built-In Code Execution Playground** | **15 Languages** *(Python, Go, TS, Rust, C/C++, Java, Terraform HCL, Shell)* + **Multi-File Runner** *(auto `.venv` & live server)* | Manual terminal & `.venv` setup | Cloud sandbox only *(no local repo/ports)* | Browser Pyodide / server sandbox only |
+| **Docs & Mermaid Architecture Studio** | **5-Mode Repo Docs Generator** + **50/50 Mermaid Studio** with **Watermark-Free PDF Export** | Requires 3rd-party extensions | Basic inline code blocks | Basic inline Mermaid chat render |
+| **100% Air-Gapped Offline Operation** | **Yes** *(Local Ollama / LM Studio / vLLM + Offline Ed25519 License Key)* | No *(requires cloud sign-in)* | No *(requires internet)* | Yes *(after Docker/Python stack setup)* |
+| **Pricing & Licensing** | **Free Community Edition** + **15-Day Free Pro Trial** + fair BYOK Pro license at **[ai-ide.digitalcloudnest.com](https://ai-ide.digitalcloudnest.com/)** | Monthly per-seat SaaS subscription | Monthly SaaS subscription | Free self-hosted *(bring your own server)* |
+
 ---
 
 ## 📖 Product Documentation
@@ -101,6 +126,14 @@ Please prefix email subject lines with **`[AI Chat]`** so your message is routed
 | **General & Enterprise Inquiries** | `contact@DigitalCloudNest.com` | `[AI Chat] <Topic>` |
 
 - **Bug Reports & Feature Requests**: Open an issue on this repository using our [Issue Templates](https://github.com/digitalcloudnest/dcn-ai-assistant/issues/new/choose).
+
+---
+
+### 🏷️ Topics & Ecosystem Keywords
+
+`local-llm` • `ollama` • `ai-ide` • `mermaid` • `developer-tools` • `privacy-first` • `lm-studio` • `vllm` • `claude` • `gemini` • `openai` • `terraform` • `code-playground` • `aes-256-gcm` • `portable-app`
+
+🌐 **Try DCN AI Assistant**: [https://ai-ide.digitalcloudnest.com](https://ai-ide.digitalcloudnest.com/) • 🏢 **DigitalCloudNest**: [https://www.digitalcloudnest.com](https://www.digitalcloudnest.com/)
 
 ---
 
