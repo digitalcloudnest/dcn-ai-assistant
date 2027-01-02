@@ -104,13 +104,18 @@ By default, **Layer 1 (OS Key Vault)** encrypts your API keys on disk automatica
 
 ---
 
-## 6. Verifying Release Checksums & Upgrading
+## 6. Verifying Release Checksums, GPG Signature & Upgrading
 
-Every `releases/<YYYY-MM-DD>/{community,pro}/` folder includes `SHA256SUMS.txt`:
+Every release includes `SHA256SUMS.txt` and an Ed25519 GPG detached signature `SHA256SUMS.txt.asc` (`DigitalCloudNest Release Signing <security@DigitalCloudNest.com>`, Fingerprint: `973D E5F2 4A6C 4F94 4C8C  A6BE C610 7F93 2DA2 D9DE`):
 
+- **Optional GPG Signature Verification (`SHA256SUMS.txt.asc`)**:
+  ```bash
+  gpg --import DCN-RELEASE-SIGNING-KEY.asc
+  gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+  ```
 - **Windows (PowerShell)**:
   ```powershell
-  Get-FileHash .\DCN-AI-Assistant-windows-amd64.exe -Algorithm SHA256
+  (Get-FileHash .\DCN-AI-Assistant-Pro-windows-amd64.exe -Algorithm SHA256).Hash.ToLower()
   ```
 - **Ubuntu / Linux**:
   ```bash
@@ -118,7 +123,7 @@ Every `releases/<YYYY-MM-DD>/{community,pro}/` folder includes `SHA256SUMS.txt`:
   ```
 - **macOS**:
   ```bash
-  shasum -a 256 DCN-AI-Assistant-macos-arm64
+  shasum -a 256 -c SHA256SUMS.txt --ignore-missing
   ```
 
 **Upgrading**: Replace your old executable with the new binary and launch it. Your encrypted `settings.json`, `usage_analytics.json`, workspaces, and `.dcn-chat-*.json` history files are preserved automatically (and legacy `NebiusCodeAgent/` configs migrate automatically to `DCN-AI-Assistant/`).

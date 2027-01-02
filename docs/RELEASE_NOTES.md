@@ -2,6 +2,23 @@
 
 ---
 
+## Release `2027-01-02` — Core & Orbit Brand Identity, Native Windows PE Metadata & Icon, GPG Release Signing & Package Manager Support
+
+### 🌟 Highlights
+Embeds the new **DigitalCloudNest Core & Orbit** brand icon, official Windows `VS_VERSION_INFO` metadata, and an `asInvoker` Windows 10/11 UAC manifest directly into Windows executables (`rsrc_windows_amd64.syso`), updates desktop UI and multi-size favicons, hardens Windows builds with native Win32 Registry/Toolhelp APIs and reproducible `-trimpath` compilation, introduces **Ed25519 OpenPGP cryptographic signing (`SHA256SUMS.txt.asc`)**, and adds official **Homebrew Tap (`macOS` & `Linux`)**, **Microsoft `winget` (`Windows`)**, and **IDE Comparison** documentation.
+
+- **Unified Core & Orbit Brand Icon, Windows PE `VersionInfo` & UAC Manifest** (`rsrc_windows_amd64.syso`, `favicon.ico`, `Sidebar.jsx`):
+  - Embedded a 5-resolution (`16×16`, `32×32`, `48×48`, `64×64`, and `256×256` PNG) native Windows PE icon resource, full `VS_VERSION_INFO` (`CompanyName: DigitalCloudNest`, `ProductName: DCN AI Assistant`, `FileVersion: 2027.1.2.0`), and an `asInvoker` Windows 10/11 UAC application manifest directly into `DCN-AI-Assistant-windows-amd64.exe` and `DCN-AI-Assistant-Pro-windows-amd64.exe`.
+  - Updated in-app Sidebar vector/icon assets and multi-device browser/PWA favicons (`favicon.ico`, `favicon-32x32.png`, `favicon-16x16.png`, `apple-touch-icon.png`).
+- **Native Win32 Hardening & Reproducible `-trimpath` Builds**:
+  - Replaced external CLI subprocess calls on Windows with direct Win32 APIs (`RegOpenKeyEx`/`RegQueryValueEx` for hardware `MachineGuid` lookup, preserving existing `DCN-MCH-...` IDs, and Win32 Toolhelp snapshots for clean child process-tree termination), pinned Win32 DLL loading to `%SystemRoot%\System32`, and enabled `-trimpath` across all 10 cross-platform release targets.
+- **Cryptographic OpenPGP Release Signing (`SHA256SUMS.txt.asc`)**:
+  - Published the official DigitalCloudNest Ed25519 Release Signing public key (`DCN-RELEASE-SIGNING-KEY.asc`, Fingerprint `973D E5F2 4A6C 4F94 4C8C  A6BE C610 7F93 2DA2 D9DE`) and detached `SHA256SUMS.txt.asc` signature verification workflow across GitHub Releases and WebPortal downloads.
+- **Expanded Public Documentation Suite** (`IDE_COMPARISON.md`, `INSTALLATION_HOMEBREW_WINGET.md`):
+  - Added architectural comparison guide (**DCN AI Assistant vs. Cursor, ChatGPT Desktop & OpenWebUI**) and terminal package-manager installation guide covering **Homebrew Tap** (`brew install digitalcloudnest/tap/dcn-ai-assistant-pro`) and **Windows Package Manager** (`winget install DigitalCloudNest.DCNAIAssistant.Pro`).
+
+---
+
 ## Release `2026-12-26` — Model Catalog Update, WebPortal (`ai-ide.digitalcloudnest.com`) & GitHub Docs Links & Production Launch Polish
 
 ### 🌟 Highlights

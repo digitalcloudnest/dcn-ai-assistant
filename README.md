@@ -1,11 +1,12 @@
-# DCN AI Assistant — Portable Multi-Provider Desktop Coding & Reasoning Studio
+# DCN AI Assistant — The 8 MB Privacy-First AI Coding IDE
 
 <p align="center">
   <img src="DCN_logo.png" alt="DCN AI Assistant Logo" width="96" height="96" />
 </p>
 
 <p align="center">
-  <strong>One Portable Binary. Seven Cloud &amp; Local AI Providers. Zero-Plaintext AES-256-GCM Key Vault. Built-In 15-Language &amp; Multi-File Project Playground + Documentation &amp; Diagram Studio.</strong>
+  <strong>The 8 MB Privacy-First AI Coding IDE — Cloud + Local Ollama, Zero Electron, Zero Proxy.</strong><br/>
+  <sub>One Portable Binary • Seven Cloud &amp; Local AI Providers • Dual-Layer AES-256-GCM Key Vault • 15-Language &amp; Multi-File Project Playground • 5-Mode Docs &amp; Mermaid PDF Studio</sub>
 </p>
 
 <p align="center">
@@ -22,6 +23,18 @@
   <a href="docs/VALUE_PROPOSITION_USP.md"><strong>💎 Top 10 USPs</strong></a> •
   <a href="docs/FEATURES_GUIDE.md"><strong>✨ Features &amp; Logging</strong></a>
 </p>
+
+<p align="center">
+  <a href="https://ai-ide.digitalcloudnest.com/">
+    <img src="demo-preview-0.gif" alt="DCN AI Assistant — Cloud + Local Ollama Switch & Multi-Provider Studio" width="840" />
+  </a>
+</p>
+<details>
+  <summary align="center"><strong>🎬 View Multi-File Playground &amp; Mermaid Architecture Studio Preview</strong></summary>
+  <p align="center">
+    <img src="demo-preview-1.gif" alt="DCN AI Assistant — 15-Language Playground & Mermaid Diagram Studio" width="840" />
+  </p>
+</details>
 
 ---
 
@@ -49,14 +62,37 @@ Download the pre-built executable for your operating system from the **[Official
 | **Ubuntu / Linux (x86_64)** | `DCN-AI-Assistant-linux-amd64` | `DCN-AI-Assistant-Pro-linux-amd64` |
 | **Ubuntu / Linux (ARM64)** | `DCN-AI-Assistant-linux-arm64` | `DCN-AI-Assistant-Pro-linux-arm64` |
 
-### Verify Binary Checksum (`SHA256SUMS.txt`)
+### Verify Binary Checksum (`SHA256SUMS.txt`) & Optional GPG Signature (`SHA256SUMS.txt.asc`)
+- **Optional Cryptographic GPG Signature Check** (`DigitalCloudNest Release Signing <security@DigitalCloudNest.com>` • Ed25519 Fingerprint `973D E5F2 4A6C 4F94 4C8C  A6BE C610 7F93 2DA2 D9DE` • [`DCN-RELEASE-SIGNING-KEY.asc`](DCN-RELEASE-SIGNING-KEY.asc)):
+  ```bash
+  gpg --import DCN-RELEASE-SIGNING-KEY.asc
+  gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+  ```
 - **Windows PowerShell**:
   ```powershell
-  Get-FileHash .\DCN-AI-Assistant-windows-amd64.exe -Algorithm SHA256
+  (Get-FileHash .\DCN-AI-Assistant-Pro-windows-amd64.exe -Algorithm SHA256).Hash.ToLower()
   ```
 - **macOS / Linux**:
   ```bash
-  sha256sum -c SHA256SUMS.txt --ignore-missing
+  sha256sum -c SHA256SUMS.txt --ignore-missing   # macOS: shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+  ```
+
+### Terminal Package Manager Install (Windows `winget` & macOS / Linux `Homebrew`)
+- **macOS & Linux (`Homebrew Tap`)**:
+  ```bash
+  # Free Community Edition:
+  brew install digitalcloudnest/tap/dcn-ai-assistant
+
+  # Pro Edition (15-Day Free Trial / Licensed):
+  brew install digitalcloudnest/tap/dcn-ai-assistant-pro
+  ```
+- **Windows 10 / 11 (`winget`)**:
+  ```powershell
+  # Free Community Edition:
+  winget install DigitalCloudNest.DCNAIAssistant
+
+  # Pro Edition (15-Day Free Trial / Licensed):
+  winget install DigitalCloudNest.DCNAIAssistant.Pro
   ```
 
 ---
@@ -102,6 +138,8 @@ Download the pre-built executable for your operating system from the **[Official
 | :--- | :--- |
 | **[Product Guide](docs/PRODUCT_GUIDE.md)** | Overview, 4-panel UI tour, editions comparison, and keyboard shortcuts |
 | **[Value Proposition & Top 10 USPs](docs/VALUE_PROPOSITION_USP.md)** | Why DCN AI Assistant, Top 10 USPs, and comparison matrix |
+| **[Comparison vs. Cursor, ChatGPT & Open WebUI](docs/IDE_COMPARISON.md)** | Deep-dive architecture, privacy, memory footprint, and workflow comparison |
+| **[Homebrew, winget & Binary Installation Guide](docs/INSTALLATION_HOMEBREW_WINGET.md)** | Terminal package manager install (`brew` / `winget`), upgrades, and `SHA-256` verification |
 | **[Quick Start Guide](docs/QUICK_START.md)** | 5-minute setup on Windows, macOS, and Ubuntu/Linux |
 | **[Cloud API & Local Ollama / LM Studio Setup](docs/LLM_PROVIDER_SETUP_GUIDE.md)** | Step-by-step guide to obtaining API keys and connecting local models |
 | **[Features, Security & Logging Guide](docs/FEATURES_GUIDE.md)** | Deep dive into all 6 workspace tabs, Sealed Chat History, Dual-Layer Vault, and 6-level diagnostic logging |

@@ -1,21 +1,21 @@
-# DCN AI Assistant `v2026.12.26` — Community & Pro Editions
+# DCN AI Assistant `v2027.01.02` — The 8 MB Privacy-First AI Coding IDE (Community & Pro)
 
+**The 8 MB Privacy-First AI Coding IDE — Cloud + Local Ollama, Zero Electron, Zero Proxy.**  
 Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid diagram studio, 15-language + multi-file project execution playground, and Dual-Layer `AES-256-GCM` Key Vault for **Windows**, **macOS**, and **Ubuntu/Linux**.
 
 🌐 **Official Portal & 15-Day Free Pro Trial**: [https://ai-ide.digitalcloudnest.com/](https://ai-ide.digitalcloudnest.com/) • 🏢 **DigitalCloudNest**: [https://www.digitalcloudnest.com/](https://www.digitalcloudnest.com/)
 
 ---
 
-## 🛠️ What's New in `v2026.12.26`
+## 🛠️ What's New in `v2027.01.02`
 
-- **Direct WebPortal Licensing & One-Click GitHub Docs in Settings**:
-  - Updated all Pro license activation, upgrade, download, and renewal hyperlinks in **DCN Settings, License & Multi-Provider API** to link directly to **[https://ai-ide.digitalcloudnest.com/](https://ai-ide.digitalcloudnest.com/)**.
-  - Added one-click **`Docs`** (header) and **`GitHub Docs`** (footer) buttons in Settings opening the official documentation suite on GitHub (`https://github.com/digitalcloudnest/dcn-ai-assistant/tree/main/docs`).
-  - Standardized all corporate copyright hyperlinks across the desktop UI and documentation to `© 2026 DigitalCloudNest (https://www.digitalcloudnest.com/). All rights reserved.`.
-- **Gemini Model Catalog Cleanup & Seamless Preset Migration**:
-  - Removed the retired `Gemini 4 Argon` preset from the active Gemini catalog (`Gemini 4 Hydrogen`, `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 3.8 Flash`, `Gemini 3.6 Flash`, and `Gemini 3.5 Flash-Lite` remain active) and added automatic migration so any previously saved `gemini-4-argon` setting transparently upgrades to `gemini-4-hydrogen`.
-- **Pro & 15-Day Free Trial License Persistence & Silent Windows GUI**:
-  - Preserves activated offline Ed25519 Pro / Trial license keys across all Settings updates and app restarts, and enforces silent Windows GUI launch (`-H=windowsgui`) with zero background console window across all Windows executables.
+- **Core & Orbit Brand Identity, Native Windows PE Metadata & Application Icon**:
+  - Embedded a multi-resolution (`16×16` to `256×256` PNG) native Windows PE icon resource, official Windows `VS_VERSION_INFO` (`DigitalCloudNest` / `DCN AI Assistant` `2027.1.2.0`), and an `asInvoker` Windows 10/11 UAC manifest directly into `DCN-AI-Assistant-windows-amd64.exe` and `DCN-AI-Assistant-Pro-windows-amd64.exe`, alongside native Win32 Registry/process-tree APIs and reproducible `-trimpath` builds across all platforms.
+  - Updated in-app UI icons and multi-size browser/PWA favicons (`favicon.ico`, `favicon-32x32.png`, `favicon-16x16.png`, `apple-touch-icon.png`).
+- **Cryptographic Ed25519 OpenPGP Release Signing (`SHA256SUMS.txt.asc`)**:
+  - Every GitHub Release now includes `SHA256SUMS.txt.asc` signed by `DigitalCloudNest Release Signing <security@DigitalCloudNest.com>` (`DCN-RELEASE-SIGNING-KEY.asc`, Ed25519 Fingerprint: `973D E5F2 4A6C 4F94 4C8C  A6BE C610 7F93 2DA2 D9DE`).
+- **Terminal Package Managers (`winget` & Homebrew) & IDE Comparison Guides**:
+  - Added [Installation via Homebrew & `winget`](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/INSTALLATION_HOMEBREW_WINGET.md) (`brew install digitalcloudnest/tap/dcn-ai-assistant-pro` and `winget install DigitalCloudNest.DCNAIAssistant.Pro`) and [IDE Architectural Comparison](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/IDE_COMPARISON.md) (vs. Cursor, ChatGPT Desktop & OpenWebUI).
 
 ---
 
@@ -30,7 +30,19 @@ Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid di
 
 ---
 
-## 🔒 Verify Integrity (`SHA256SUMS.txt`) & First-Launch Notes
+## 🔒 Verify Integrity (`SHA256SUMS.txt` & GPG `SHA256SUMS.txt.asc`)
+
+### 1. Optional Cryptographic GPG Signature Check (`SHA256SUMS.txt.asc`)
+- **Signer**: `DigitalCloudNest Release Signing <security@DigitalCloudNest.com>`
+- **Ed25519 Fingerprint**: `973D E5F2 4A6C 4F94 4C8C  A6BE C610 7F93 2DA2 D9DE`
+- **Public Key**: [`DCN-RELEASE-SIGNING-KEY.asc`](https://raw.githubusercontent.com/digitalcloudnest/dcn-ai-assistant/main/DCN-RELEASE-SIGNING-KEY.asc)
+
+```bash
+gpg --import DCN-RELEASE-SIGNING-KEY.asc
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+```
+
+### 2. OS Checksum & First-Launch Notes
 
 - **Windows PowerShell (x64)**:
   ```powershell
@@ -58,18 +70,18 @@ Portable, single-binary desktop coding IDE, 5-mode AI documentation & Mermaid di
   ./DCN-AI-Assistant-Pro-linux-amd64
   ```
 
-### `SHA256SUMS.txt` (`v2026.12.26`)
+### `SHA256SUMS.txt` (`v2027.01.02`)
 ```text
-fb3b39f82efbbaa1ba7f9cb1684e7d1788a72afc750edb13909a5c99cd6d0468  DCN-AI-Assistant-linux-amd64
-f3d9f5f9057de3ab00ad0778c6ab776efdef965db7cb9ba6405cf2e2f883f027  DCN-AI-Assistant-linux-arm64
-3f12842f91b6c5395a289d62f61a0810ef792b90649b5fc6a54d0464afa4c05c  DCN-AI-Assistant-macos-amd64
-a6ae0e3939df06cd35adf09d75fd1b5c11d998920407d40486f33d923080e85e  DCN-AI-Assistant-macos-arm64
-9de4420ecc969d4b774e19cff0433f4580ddc29c3d3aa385895c559963160fc0  DCN-AI-Assistant-Pro-linux-amd64
-725fec1b724773814cbdc4a810d7e1aea78832a21a640d79ccd3635a8ca3031a  DCN-AI-Assistant-Pro-linux-arm64
-8da67811cc7c43472db8a9adaa84ba80aa4d29511114bd734f8749ea17189513  DCN-AI-Assistant-Pro-macos-amd64
-2e81f2fec651231fd86a120930ad6cb7d8c2c9bfe007ede93737368be0c2c2bf  DCN-AI-Assistant-Pro-macos-arm64
-5007d9881e5ea243a3345c07dac6c228ec9335a194a095f09928fdb4993b401f  DCN-AI-Assistant-Pro-windows-amd64.exe
-361999f9659dce3370aeb92c829e00e25b3c42db32d358ad7a53a65e67a9c4bb  DCN-AI-Assistant-windows-amd64.exe
+f75fb4292c7afbe78bca61f772e2ada42535fd1e6fa57fe4924aeef3d9a318e1  DCN-AI-Assistant-linux-amd64
+a7291905f15320567903bf4f9d7c78bee7de38f9f9a5b9b02d966cf1700a1328  DCN-AI-Assistant-linux-arm64
+63359c9307eeb2d6fc910ce57d076719d672f3aa35c69bf3b536eb13e4b2c5d5  DCN-AI-Assistant-macos-amd64
+d3dee922a5ab1412c2ae3c70b0053bc7a694c3a716459b029c680dfc4cd60575  DCN-AI-Assistant-macos-arm64
+604afd90eaa5ed752cb1c6080ff81f715a56735fa6745b7f76418f715d4d52b6  DCN-AI-Assistant-Pro-linux-amd64
+4d34f4b88e9f20c7d4500a83ef6b1a4cb37b796326fa583b172b7f80e177dd25  DCN-AI-Assistant-Pro-linux-arm64
+117a337e32e61dc2a44c4becf6c604be7e5f11a235a5110d47d10e4347559e11  DCN-AI-Assistant-Pro-macos-amd64
+8717dd8015018f1d267308639f0341be4a4d82e3224baaf37af53e48df783254  DCN-AI-Assistant-Pro-macos-arm64
+0e60b485979bfd69b1fbb38a274dcb8a80d85a0e5e3ad138dc08bc67094e8335  DCN-AI-Assistant-Pro-windows-amd64.exe
+bccf257daacd40b691e138e37591ea303186c8c62eb0b4037103834cc5afd5d4  DCN-AI-Assistant-windows-amd64.exe
 ```
 
-📖 **Full Documentation**: [Quick Start Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/QUICK_START.md) • [Features & Logging Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/FEATURES_GUIDE.md) • [Security Whitepaper](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/SECURITY_WHITEPAPER.md) • [Release Notes](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/RELEASE_NOTES.md)
+📖 **Full Documentation**: [Quick Start Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/QUICK_START.md) • [Homebrew & `winget` Install](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/INSTALLATION_HOMEBREW_WINGET.md) • [IDE Comparison](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/IDE_COMPARISON.md) • [Features & Logging Guide](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/FEATURES_GUIDE.md) • [Security Whitepaper](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/SECURITY_WHITEPAPER.md) • [Release Notes](https://github.com/digitalcloudnest/dcn-ai-assistant/blob/main/docs/RELEASE_NOTES.md)
